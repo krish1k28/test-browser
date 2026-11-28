@@ -1,0 +1,19 @@
+cmake_minimum_required(VERSION 3.21)
+project(simple_browser LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_AUTOMOC ON)
+
+find_package(Qt6 REQUIRED COMPONENTS Widgets WebEngineWidgets)
+
+qt_add_executable(simple_browser WIN32
+    main.cpp
+    browser.cpp
+    browser.h
+)
+
+target_link_libraries(simple_browser PRIVATE
+    Qt6::Widgets
+    Qt6::WebEngineWidgets
+)
